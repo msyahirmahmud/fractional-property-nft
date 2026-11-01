@@ -1,0 +1,24 @@
+{
+  "name": "fractional-property-nft",
+  "version": "1.0.0",
+  "description": "UUPS-upgradeable ERC-1155 contracts for fractional, KYC-gated property ownership",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "coverage": "hardhat coverage"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/hardhat-upgrades": "^3.9.1",
+    "hardhat": "^2.29.1"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1",
+    "@openzeppelin/contracts-upgradeable": "^5.6.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

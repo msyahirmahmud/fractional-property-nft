@@ -1,0 +1,53 @@
+# Fractional Property NFT
+
+[![CI](https://github.com/msyahirmahmud/fractional-property-nft/actions/workflows/ci.yml/badge.svg)](https://github.com/msyahirmahmud/fractional-property-nft/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+UUPS-upgradeable ERC-1155 contracts for **fractional, KYC-gated property ownership**. Each token id is one property split into a fixed number of shares; verified buyers purchase shares at a fixed price, and shares can only move between verified holders.
+
+Built with Solidity 0.8.28, OpenZeppelin Contracts 5.6 (upgradeable) and Hardhat.
+
+> A reference implementation of patterns I use in production tokenization work, written from scratch for this repository. **It has not been audited.** Don't use it with real funds without a professional review.
+
+## Contracts
+
+| Contract | Purpose |
+|---|---|
+| `FractionalPropertyNFT` | ERC-1155 share token behind a UUPS proxy: listing, primary sale, compliance checks, pausing, withdrawals |
+| `KYCRegistry` | On-chain allowlist of verified addresses. Stores only the verification result, never personal data |
+
+## Design decisions
+
+- **UUPS proxy, role-gated upgrades.** Upgrade logic lives in the implementation and `_authorizeUpgrade` requires `UPGRADER_ROLE`, so upgrades can't happen through an unguarded admin path. The implementation constructor calls `_disableInitializers()` so it can't be initialized directly.
+- **Compliance in one place.** KYC is enforced in the ERC-1155 `_update` hook, which covers minting *and* every transfer, including batch transfers, so there's no path around it.
+- **Separate roles** for property management, pausing, upgrades and treasury (`DEFAULT_ADMIN_ROLE`), so each can be handed to a different key or multisig.
+- **Supply is enforced on-chain** with `ERC1155Supply`; buyers must pay the exact price, so there are no refunds to get wrong.
+- **Reentrancy protection** via `ReentrancyGuardTransient` (EIP-1153 transient storage), which needs no constructor or storage slot and is therefore proxy-safe.
+- **Custom errors** with arguments instead of revert strings, for cheaper reverts and clearer failures.
+- **Upgrade safety is tested**: an upgrade to a V2 implementation keeps balances and property data, and only the upgrader role can perform it. The OpenZeppelin Upgrades plugin validates storage layout on every deployment.
+
+## Getting started
+
+```bash
+npm install
+npx hardhat compile
+npx hardhat test       # 19 tests
+npx hardhat coverage
+npx hardhat run scripts/deploy.js   # local Hardhat network
+```
+
+To deploy to Sepolia, copy `.env.example`, set `SEPOLIA_RPC_URL` and `DEPLOYER_PRIVATE_KEY`, export them, and run `npx hardhat run scripts/deploy.js --network sepolia`.
+
+## Test coverage
+
+| File | Statements | Branches | Functions | Lines |
+|---|---|---|---|---|
+| FractionalPropertyNFT.sol | 100% | 90.7% | 100% | 100% |
+| KYCRegistry.sol | 100% | 100% | 100% | 100% |
+| **All files** | **100%** | **91.7%** | **100%** | **100%** |
+
+Tests cover listing, purchases, every revert path (unverified buyer, wrong payment, oversell, closed or unlisted sale), transfer compliance including revoked verification, pausing, withdrawals, registry rotation, role checks and upgrades. CI runs the full suite and coverage on every push.
+
+## License
+
+MIT
