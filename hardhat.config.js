@@ -28,8 +28,7 @@ module.exports = {
       accounts: DEPLOYER_PRIVATE_KEY ? [DEPLOYER_PRIVATE_KEY] : [],
     },
   },
-  // Blockscout needs no API key; Etherscan is used as well when a key is set
+  // scripts/verify.js publishes to Sourcify, and to Etherscan as well when a key is set
   etherscan: { enabled: Boolean(ETHERSCAN_API_KEY), apiKey: ETHERSCAN_API_KEY || "" },
-  blockscout: { enabled: true },
   sourcify: { enabled: false },
 };

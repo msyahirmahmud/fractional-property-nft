@@ -1,0 +1,8 @@
+{
+  "network": "sepolia",
+  "deployer": "0x5b42AaAFfe00e167694CF8f4722c5b0831aCD4C8",
+  "block": 12413228,
+  "kycRegistry": "0x632004F2CEc702c5CBf11b42a2510aac21619dC7",
+  "proxy": "0xCEF09765864Cc56467A9da21e627c972288119F2",
+  "implementation": "0x526cD496D12f027DA740fA5Ff49735D948bfea95"
+}

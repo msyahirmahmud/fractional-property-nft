@@ -16,6 +16,16 @@ Built with Solidity 0.8.28, OpenZeppelin Contracts 5.6 (upgradeable) and Hardhat
 | `FractionalPropertyNFT` | ERC-1155 share token behind a UUPS proxy: listing, primary sale, compliance checks, pausing, withdrawals |
 | `KYCRegistry` | On-chain allowlist of verified addresses. Stores only the verification result, never personal data |
 
+## Live on Sepolia
+
+Deployed to the Sepolia testnet, with the source verified on Sourcify.
+
+| Contract | Address | Verified source |
+|---|---|---|
+| `FractionalPropertyNFT` (proxy, use this one) | [`0xCEF09765864Cc56467A9da21e627c972288119F2`](https://sepolia.etherscan.io/address/0xCEF09765864Cc56467A9da21e627c972288119F2) | [Exact match](https://repo.sourcify.dev/11155111/0xCEF09765864Cc56467A9da21e627c972288119F2) |
+| `FractionalPropertyNFT` (implementation) | [`0x526cD496D12f027DA740fA5Ff49735D948bfea95`](https://sepolia.etherscan.io/address/0x526cD496D12f027DA740fA5Ff49735D948bfea95) | [Exact match](https://repo.sourcify.dev/11155111/0x526cD496D12f027DA740fA5Ff49735D948bfea95) |
+| `KYCRegistry` | [`0x632004F2CEc702c5CBf11b42a2510aac21619dC7`](https://sepolia.etherscan.io/address/0x632004F2CEc702c5CBf11b42a2510aac21619dC7) | [Exact match](https://repo.sourcify.dev/11155111/0x632004F2CEc702c5CBf11b42a2510aac21619dC7) |
+
 ## Design decisions
 
 - **UUPS proxy, role-gated upgrades.** Upgrade logic lives in the implementation and `_authorizeUpgrade` requires `UPGRADER_ROLE`, so upgrades can't happen through an unguarded admin path. The implementation constructor calls `_disableInitializers()` so it can't be initialized directly.
@@ -42,7 +52,7 @@ To deploy to Sepolia:
 npm run wallet:create     # new throwaway deployer, key saved to .env (git-ignored)
 # send a little Sepolia ETH to the printed address, then:
 npm run deploy:sepolia    # deploys and records the addresses in deployments/sepolia.json
-npm run verify:sepolia    # publishes the source on the block explorer
+npm run verify:sepolia    # publishes the source on Sourcify
 ```
 
 ## Test coverage
