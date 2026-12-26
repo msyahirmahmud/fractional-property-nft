@@ -7,7 +7,10 @@
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
-    "coverage": "hardhat coverage"
+    "coverage": "hardhat coverage",
+    "wallet:create": "node scripts/create-wallet.js",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "verify:sepolia": "hardhat run scripts/verify.js --network sepolia"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",
@@ -19,6 +22,6 @@
     "@openzeppelin/contracts-upgradeable": "^5.6.1"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20.12"
   }
 }
