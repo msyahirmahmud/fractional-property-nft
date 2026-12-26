@@ -36,7 +36,14 @@ npx hardhat coverage
 npx hardhat run scripts/deploy.js   # local Hardhat network
 ```
 
-To deploy to Sepolia, copy `.env.example`, set `SEPOLIA_RPC_URL` and `DEPLOYER_PRIVATE_KEY`, export them, and run `npx hardhat run scripts/deploy.js --network sepolia`.
+To deploy to Sepolia:
+
+```bash
+npm run wallet:create     # new throwaway deployer, key saved to .env (git-ignored)
+# send a little Sepolia ETH to the printed address, then:
+npm run deploy:sepolia    # deploys and records the addresses in deployments/sepolia.json
+npm run verify:sepolia    # publishes the source on the block explorer
+```
 
 ## Test coverage
 
