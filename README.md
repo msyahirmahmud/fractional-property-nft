@@ -26,6 +26,14 @@ Deployed to the Sepolia testnet, with the source verified on Sourcify.
 | `FractionalPropertyNFT` (implementation) | [`0x526cD496D12f027DA740fA5Ff49735D948bfea95`](https://sepolia.etherscan.io/address/0x526cD496D12f027DA740fA5Ff49735D948bfea95) | [Exact match](https://repo.sourcify.dev/11155111/0x526cD496D12f027DA740fA5Ff49735D948bfea95) |
 | `KYCRegistry` | [`0x632004F2CEc702c5CBf11b42a2510aac21619dC7`](https://sepolia.etherscan.io/address/0x632004F2CEc702c5CBf11b42a2510aac21619dC7) | [Exact match](https://repo.sourcify.dev/11155111/0x632004F2CEc702c5CBf11b42a2510aac21619dC7) |
 
+A sample property (token id 1) is listed there: 1,000 shares at 0.00001 test ETH each. It is a demo, not a real property, and the buyer is the deployer's own test wallet.
+
+| Step | Transaction |
+|---|---|
+| List the property | [`0x89a9e3c2…891141`](https://sepolia.etherscan.io/tx/0x89a9e3c207dbd9acf1c377a86defe1a98f6e1f602f0c1d53a6fad59f24891141) |
+| Verify the buyer in the KYC registry | [`0xab78492c…adb858`](https://sepolia.etherscan.io/tx/0xab78492ca670512becb076ee431c40ce11bf37e345e785b2ea146eb6b8adb858) |
+| Buy 5 shares | [`0xa6a616c1…5a194f`](https://sepolia.etherscan.io/tx/0xa6a616c1a6ba26c8e998534a9ff417edb215b56eb2f5f653abb6e496935a194f) |
+
 ## Design decisions
 
 - **UUPS proxy, role-gated upgrades.** Upgrade logic lives in the implementation and `_authorizeUpgrade` requires `UPGRADER_ROLE`, so upgrades can't happen through an unguarded admin path. The implementation constructor calls `_disableInitializers()` so it can't be initialized directly.
@@ -53,6 +61,7 @@ npm run wallet:create     # new throwaway deployer, key saved to .env (git-ignor
 # send a little Sepolia ETH to the printed address, then:
 npm run deploy:sepolia    # deploys and records the addresses in deployments/sepolia.json
 npm run verify:sepolia    # publishes the source on Sourcify
+npm run demo:sepolia      # lists a sample property and buys 5 shares
 ```
 
 ## Test coverage

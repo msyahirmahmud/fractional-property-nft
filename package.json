@@ -10,7 +10,8 @@
     "coverage": "hardhat coverage",
     "wallet:create": "node scripts/create-wallet.js",
     "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
-    "verify:sepolia": "hardhat run scripts/verify.js --network sepolia"
+    "verify:sepolia": "hardhat run scripts/verify.js --network sepolia",
+    "demo:sepolia": "hardhat run scripts/demo.js --network sepolia"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",
